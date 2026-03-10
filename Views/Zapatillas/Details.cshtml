@@ -1,0 +1,61 @@
+﻿@* @model List<ImagenZapatilla> *@
+
+@{
+    Zapatilla zapa = ViewData["Zapatilla"] as Zapatilla;
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            var idProducto = @zapa.IdProducto;
+
+            function cargarImagenes(posicion) {
+                $("#containerimagenes").load("/Zapatillas/_ImagenesPartial?id=" + idProducto + "&posicion=" + posicion);
+            }
+
+            cargarImagenes(1);
+
+            $(document).on("click", ".btn-paginacion", function (e) {
+                e.preventDefault();
+                var posicion = $(this).data("posicion");
+                cargarImagenes(posicion);
+            });
+
+        });
+    </script>
+}
+
+
+
+<h1>Zapatilla: @zapa.Nombre</h1>
+
+<a asp-controller="Zapatillas" asp-action="Index">Volver</a>
+
+@if (zapa != null)
+{
+    <div class="mt-3">
+        <div class="p-3 mb-2" style="background-color: lightcoral;">
+            <strong>Id Zapatilla:</strong> @zapa.IdProducto
+        </div>
+        <div class="p-3 mb-2" style="background-color: lightblue;">
+            <strong>Nombre:</strong> @zapa.Nombre
+        </div>
+        <div class="p-3 mb-2" style="background-color: lightblue;">
+            <strong>Descripción:</strong> @zapa.Descripcion
+        </div>
+        <div class="p-3 mb-2" style="background-color: lightblue;">
+            <strong>Precio:</strong> @zapa.Precio €
+        </div>
+    </div>
+}
+
+
+<div id="containerimagenes">
+
+</div>
+
+@* @foreach (ImagenZapatilla imagen in Model)
+{
+    <img src="@imagen.Imagen" alt="@zapa.Nombre" class="img-thumbnail m-2" style="width: 300px; height: 200px; object-fit: cover;" />
+} *@

@@ -1,0 +1,29 @@
+﻿@model List<Zapatilla>
+
+
+<h1 style="color:deepskyblue">Zapatillas HOME</h1>
+
+@if(Model != null)
+{
+    <table class="table table-primary">
+        <thead>
+            <tr>
+                <th>ID Producto</th>
+                <th>Nombre</th>
+                <th>Detalles</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Zapatilla zapatilla in Model)
+            {
+                <tr>
+                    <td>@zapatilla.IdProducto</td>
+                    <td>@zapatilla.Nombre</td>
+                    <td>
+                        <a asp-controler="Zapatillas" asp-action="Details" asp-route-id="@zapatilla.IdProducto"> Detalles </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

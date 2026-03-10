@@ -1,0 +1,24 @@
+﻿@model List<ImagenZapatilla>
+
+<div>
+    <a class="btn btn-outline-primary btn-paginacion" data-posicion="1" >
+        Primero
+    </a>
+    <a class="btn btn-outline-primary btn-paginacion" data-posicion="@ViewData["ANTERIOR"]" >
+        Anterior
+    </a>
+    <a class="btn btn-outline-primary btn-paginacion" data-posicion="@ViewData["SIGUIENTE"]">
+        Siguiente
+    </a>
+    <a class="btn btn-outline-primary btn-paginacion" data-posicion="@ViewData["ULTIMO"]">
+        Ultimo
+    </a>
+</div>
+
+@foreach (ImagenZapatilla imagen in Model)
+{
+    <div class="col-md-4">
+        <img src="@imagen.Imagen" class="img-thumbnail"
+             style="width:300px;height:200px;object-fit:cover;" />
+    </div>
+}
